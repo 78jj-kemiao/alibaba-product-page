@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>阿里国际站店铺装修模拟</title>
+    <link rel="stylesheet" href="styles.css?v=decor-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <div>
+            <strong>Alibaba.com</strong>
+            <span>商家工作台</span>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="顶部导航">
+          <a href="index.html">产品管理</a>
+          <a href="#">数据概览</a>
+          <a href="#">询盘中心</a>
+          <a href="decorate.html" class="active">店铺装修</a>
+        </nav>
+        <div class="account">
+          <span class="notice-dot"></span>
+          <span>Global Seller</span>
+          <a class="account-link" href="login.html">登录页</a>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <button class="side-item active">首页装修</button>
+        <button class="side-item">组件库</button>
+        <button class="side-item">店招设置</button>
+        <button class="side-item">商品模块</button>
+        <button class="side-item">发布记录</button>
+        <button class="side-item">装修帮助</button>
+      </aside>
+
+      <main class="workspace">
+        <section class="page-head">
+          <div>
+            <p class="eyebrow">Store Decoration</p>
+            <h1>店铺装修模拟操作</h1>
+          </div>
+          <div class="draft-status">
+            <span>页面状态</span>
+            <strong id="decorateStatus">未保存</strong>
+          </div>
+        </section>
+
+        <section class="quality-strip" aria-label="装修概览">
+          <div>
+            <span>首页模块</span>
+            <strong id="moduleCount">5 个</strong>
+          </div>
+          <div>
+            <span>预览设备</span>
+            <strong id="deviceText">桌面端</strong>
+          </div>
+          <div>
+            <span>装修评分</span>
+            <strong id="decorScore">86</strong>
+          </div>
+        </section>
+
+        <section class="decor-shell">
+          <aside class="decor-tools">
+            <div class="section-head">
+              <h2>装修工具</h2>
+              <span>实时预览</span>
+            </div>
+
+            <div class="tool-block">
+              <h3>店铺信息</h3>
+              <label class="field">
+                <span>店铺名称 <em>*</em></span>
+                <input id="storeNameInput" type="text" maxlength="48" value="Global Smart Tech Store" />
+                <small class="field-hint error" id="storeNameError"></small>
+              </label>
+              <label class="field">
+                <span>店铺标语</span>
+                <input id="storeSloganInput" type="text" maxlength="90" value="Factory direct smart wearables with OEM service" />
+              </label>
+              <label class="field">
+                <span>主营类目</span>
+                <input id="storeCategoryInput" type="text" value="Smart Watches / Fitness Trackers / Accessories" />
+              </label>
+            </div>
+
+            <div class="tool-block">
+              <h3>视觉主题</h3>
+              <div class="theme-row" aria-label="主题色">
+                <button type="button" class="theme-dot active" data-theme="#0b67d1" style="--theme:#0b67d1" aria-label="蓝色主题"></button>
+                <button type="button" class="theme-dot" data-theme="#0f8f7a" style="--theme:#0f8f7a" aria-label="绿色主题"></button>
+                <button type="button" class="theme-dot" data-theme="#d35400" style="--theme:#d35400" aria-label="橙色主题"></button>
+                <button type="button" class="theme-dot" data-theme="#343a8c" style="--theme:#343a8c" aria-label="深蓝主题"></button>
+              </div>
+              <label class="field">
+                <span>店招风格</span>
+                <select id="bannerStyleInput">
+                  <option value="factory">工厂实力</option>
+                  <option value="tech">科技新品</option>
+                  <option value="minimal">极简白底</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="tool-block">
+              <h3>页面模块</h3>
+              <label class="module-toggle">
+                <input type="checkbox" data-module="banner" checked />
+                <span>店铺头图</span>
+              </label>
+              <label class="module-toggle">
+                <input type="checkbox" data-module="categories" checked />
+                <span>类目导航</span>
+              </label>
+              <label class="module-toggle">
+                <input type="checkbox" data-module="products" checked />
+                <span>热销产品</span>
+              </label>
+              <label class="module-toggle">
+                <input type="checkbox" data-module="profile" checked />
+                <span>公司实力</span>
+              </label>
+              <label class="module-toggle">
+                <input type="checkbox" data-module="contact" checked />
+                <span>询盘联系</span>
+              </label>
+            </div>
+          </aside>
+
+          <section class="decor-stage">
+            <div class="decor-toolbar">
+              <div class="segmented" aria-label="设备预览">
+                <button type="button" class="active" data-device="desktop">桌面</button>
+                <button type="button" data-device="mobile">手机</button>
+              </div>
+              <div class="decor-actions">
+                <button type="button" class="btn ghost" id="resetDecorBtn">重置</button>
+                <button type="button" class="btn primary" id="saveDecorBtn">保存草稿</button>
+                <button type="button" class="btn publish" id="publishDecorBtn">发布装修</button>
+              </div>
+            </div>
+
+            <div class="store-preview-frame">
+              <article class="store-preview" id="storePreview">
+                <header class="preview-shop-top">
+                  <div class="preview-logo">A</div>
+                  <div>
+                    <strong id="previewStoreName">Global Smart Tech Store</strong>
+                    <span id="previewCategory">Smart Watches / Fitness Trackers / Accessories</span>
+                  </div>
+                  <button type="button">Contact Supplier</button>
+                </header>
+
+                <section class="shop-module shop-banner" data-preview-module="banner">
+                  <div>
+                    <span>Verified Manufacturer</span>
+                    <h2 id="previewHeroTitle">Global Smart Tech Store</h2>
+                    <p id="previewSlogan">Factory direct smart wearables with OEM service</p>
+                    <button type="button">View Products</button>
+                  </div>
+                </section>
+
+                <nav class="shop-module shop-categories" data-preview-module="categories" aria-label="店铺类目">
+                  <a href="#">Smart Watches</a>
+                  <a href="#">Fitness Trackers</a>
+                  <a href="#">Chargers</a>
+                  <a href="#">OEM Packaging</a>
+                </nav>
+
+                <section class="shop-module shop-products" data-preview-module="products">
+                  <div class="preview-section-title">
+                    <h3>Hot Selling Products</h3>
+                    <a href="#">View all</a>
+                  </div>
+                  <div class="preview-products">
+                    <article>
+                      <div class="product-visual watch"></div>
+                      <strong>Bluetooth Smart Watch</strong>
+                      <span>USD 8.50 - 12.00</span>
+                    </article>
+                    <article>
+                      <div class="product-visual band"></div>
+                      <strong>Fitness Tracker Band</strong>
+                      <span>USD 5.20 - 8.90</span>
+                    </article>
+                    <article>
+                      <div class="product-visual charger"></div>
+                      <strong>Magnetic Charger Cable</strong>
+                      <span>USD 1.20 - 2.60</span>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="shop-module shop-profile" data-preview-module="profile">
+                  <div>
+                    <h3>Factory Capability</h3>
+                    <p>12 production lines, OEM packaging support, strict QC process and fast sample delivery.</p>
+                  </div>
+                  <div class="profile-stats">
+                    <span><strong>8 年</strong>出口经验</span>
+                    <span><strong>120+</strong>合作买家</span>
+                    <span><strong>72h</strong>样品响应</span>
+                  </div>
+                </section>
+
+                <section class="shop-module shop-contact" data-preview-module="contact">
+                  <div>
+                    <h3>Ready to source?</h3>
+                    <p>Send inquiry for catalog, quotation and OEM options.</p>
+                  </div>
+                  <button type="button">Send Inquiry</button>
+                </section>
+              </article>
+            </div>
+          </section>
+
+          <aside class="decor-library">
+            <div class="section-head">
+              <h2>组件库</h2>
+              <span>点击添加</span>
+            </div>
+            <button type="button" class="component-item" data-add-module="banner">
+              <strong>店铺头图</strong>
+              <span>品牌主视觉和核心卖点</span>
+            </button>
+            <button type="button" class="component-item" data-add-module="products">
+              <strong>热销产品</strong>
+              <span>展示主推商品和价格</span>
+            </button>
+            <button type="button" class="component-item" data-add-module="profile">
+              <strong>公司实力</strong>
+              <span>工厂能力、认证和交付</span>
+            </button>
+            <button type="button" class="component-item" data-add-module="contact">
+              <strong>询盘联系</strong>
+              <span>引导买家发起询盘</span>
+            </button>
+
+            <div class="publish-message decor-message" id="decorMessage" hidden></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="decorate.js"></script>
+  </body>
+</html>

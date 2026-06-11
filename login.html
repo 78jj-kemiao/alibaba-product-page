@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>阿里国际站商家登录模拟</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-visual" aria-label="后台预览">
+        <div class="login-brand">
+          <span class="brand-mark">A</span>
+          <div>
+            <strong>Alibaba.com</strong>
+            <span>商家工作台</span>
+          </div>
+        </div>
+
+        <div class="dashboard-preview">
+          <div class="preview-top">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="preview-grid">
+            <div class="preview-card wide">
+              <small>今日曝光</small>
+              <strong>18,426</strong>
+              <div class="chart-bars">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="preview-card">
+              <small>待处理询盘</small>
+              <strong>36</strong>
+            </div>
+            <div class="preview-card">
+              <small>产品质量分</small>
+              <strong>92</strong>
+            </div>
+          </div>
+          <div class="preview-table">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="login-copy">
+          <h1>商家后台登录</h1>
+          <p>模拟阿里国际站商家进入后台、发布产品和管理店铺的登录入口。</p>
+        </div>
+      </section>
+
+      <section class="login-card">
+        <div class="login-card-head">
+          <p class="eyebrow">Seller Center</p>
+          <h2>账号登录</h2>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <label class="field full">
+            <span>账号 <em>*</em></span>
+            <input id="accountInput" type="text" autocomplete="username" placeholder="请输入邮箱或会员 ID" />
+            <small class="field-hint error" id="accountError"></small>
+          </label>
+
+          <label class="field full">
+            <span>密码 <em>*</em></span>
+            <div class="password-box">
+              <input id="passwordInput" type="password" autocomplete="current-password" placeholder="请输入登录密码" />
+              <button type="button" id="togglePassword" aria-label="显示或隐藏密码">显示</button>
+            </div>
+            <small class="field-hint error" id="passwordError"></small>
+          </label>
+
+          <div class="login-options">
+            <label>
+              <input id="rememberInput" type="checkbox" checked />
+              <span>记住账号</span>
+            </label>
+            <a href="#">忘记密码</a>
+          </div>
+
+          <button type="submit" class="btn primary login-submit">登录后台</button>
+          <div id="loginMessage" class="login-message" hidden></div>
+        </form>
+
+        <div class="login-foot">
+          <span>演示账号可填写任意内容</span>
+          <a href="index.html">跳过登录</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="login.js"></script>
+  </body>
+</html>

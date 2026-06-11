@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>阿里国际站产品上架模拟</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <div>
+            <strong>Alibaba.com</strong>
+            <span>商家工作台</span>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="顶部导航">
+          <a href="#" class="active">产品管理</a>
+          <a href="#">数据概览</a>
+          <a href="#">询盘中心</a>
+          <a href="decorate.html">店铺装修</a>
+        </nav>
+        <div class="account">
+          <span class="notice-dot"></span>
+          <span>Global Seller</span>
+          <a class="account-link" href="login.html">登录页</a>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <button class="side-item active">发布产品</button>
+        <button class="side-item">产品列表</button>
+        <button class="side-item">图片银行</button>
+        <button class="side-item">交易设置</button>
+        <button class="side-item">物流模板</button>
+        <button class="side-item">营销中心</button>
+      </aside>
+
+      <main class="workspace">
+        <section class="page-head">
+          <div>
+            <p class="eyebrow">Product Posting</p>
+            <h1>产品上架模拟操作</h1>
+          </div>
+          <div class="draft-status">
+            <span>草稿</span>
+            <strong id="completionText">完成度 20%</strong>
+          </div>
+        </section>
+
+        <section class="quality-strip" aria-label="产品质量概览">
+          <div>
+            <span>质量分</span>
+            <strong id="qualityScore">48</strong>
+          </div>
+          <div>
+            <span>必填项</span>
+            <strong id="requiredStatus">待完善</strong>
+          </div>
+          <div>
+            <span>发布状态</span>
+            <strong>模拟草稿</strong>
+          </div>
+        </section>
+
+        <section class="stepper" aria-label="上架步骤">
+          <button class="step-pill active" data-step="0">
+            <span>1</span>选类目
+          </button>
+          <button class="step-pill" data-step="1">
+            <span>2</span>填信息
+          </button>
+          <button class="step-pill" data-step="2">
+            <span>3</span>传图片
+          </button>
+          <button class="step-pill" data-step="3">
+            <span>4</span>设价格
+          </button>
+          <button class="step-pill" data-step="4">
+            <span>5</span>提交发布
+          </button>
+        </section>
+
+        <form id="listingForm" class="panel" novalidate>
+          <section class="step-panel active" data-panel="0">
+            <div class="panel-title">
+              <h2>选择产品类目</h2>
+              <p>先搜索产品词，再选择最贴近商品属性的末级类目。</p>
+            </div>
+
+            <div class="detail-layout">
+              <div>
+                <div class="category-search">
+                  <input id="categorySearch" type="search" placeholder="输入产品词，例如 smart watch / storage box" />
+                  <button type="button" class="btn primary" id="categorySearchBtn">搜索类目</button>
+                </div>
+                <div class="selected-path">
+                  <span>当前选择</span>
+                  <strong id="categoryPath">消费电子 > 智能穿戴 > Smart Watches</strong>
+                </div>
+
+                <div class="category-grid detailed">
+                  <label class="category-card selected">
+                    <input type="radio" name="category" value="消费电子 > 智能穿戴 > Smart Watches" checked />
+                    <span class="category-icon">CE</span>
+                    <strong>消费电子</strong>
+                    <small>智能穿戴 / Smart Watches / 健康监测设备</small>
+                    <em>匹配度 96%</em>
+                  </label>
+                  <label class="category-card">
+                    <input type="radio" name="category" value="家居园艺 > 收纳用品 > Storage Boxes" />
+                    <span class="category-icon">HG</span>
+                    <strong>家居园艺</strong>
+                    <small>收纳用品 / Storage Boxes / Household Storage</small>
+                    <em>匹配度 81%</em>
+                  </label>
+                  <label class="category-card">
+                    <input type="radio" name="category" value="机械设备 > 包装机械 > Packing Machine" />
+                    <span class="category-icon">MC</span>
+                    <strong>机械设备</strong>
+                    <small>包装机械 / Packing Machine / 自动化设备</small>
+                    <em>匹配度 73%</em>
+                  </label>
+                </div>
+              </div>
+
+              <aside class="assist-panel">
+                <h3>类目提示</h3>
+                <ul class="check-list">
+                  <li>选择末级类目后，属性字段会更准确。</li>
+                  <li>标题、关键词和类目一致时更容易获得搜索曝光。</li>
+                  <li>不确定时优先选择系统推荐匹配度最高的类目。</li>
+                </ul>
+                <div class="recent-box">
+                  <span>最近使用</span>
+                  <button type="button" data-category="消费电子 > 智能穿戴 > Smart Watches">Smart Watches</button>
+                  <button type="button" data-category="消费电子 > 手机配件 > Chargers">Chargers</button>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="step-panel" data-panel="1">
+            <div class="panel-title">
+              <h2>填写商品信息</h2>
+              <p>补充标题、关键词、属性和详情，模拟后台质量分会实时变化。</p>
+            </div>
+
+            <div class="detail-section">
+              <div class="section-head">
+                <h3>基础信息</h3>
+                <span id="titleCount">0/120</span>
+              </div>
+              <div class="form-grid">
+                <label class="field full">
+                  <span>产品标题 <em>*</em></span>
+                  <input id="titleInput" type="text" maxlength="120" placeholder="例如：Smart Watch with Heart Rate Monitor for Fitness Tracking" />
+                  <small class="field-hint error" id="titleError"></small>
+                </label>
+                <label class="field">
+                  <span>关键词</span>
+                  <input id="keywordInput" type="text" placeholder="smart watch, fitness tracker, bluetooth watch" />
+                  <small class="field-hint" id="keywordHint">建议使用英文逗号分隔，最多 5 个关键词。</small>
+                </label>
+                <label class="field">
+                  <span>品牌</span>
+                  <input id="brandInput" type="text" placeholder="OEM / ODM / 自有品牌" />
+                </label>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="section-head">
+                <h3>关键属性</h3>
+                <span>用于买家筛选</span>
+              </div>
+              <div class="attribute-grid">
+                <label class="field">
+                  <span>型号</span>
+                  <input id="modelInput" type="text" placeholder="SW-2026 Pro" />
+                </label>
+                <label class="field">
+                  <span>材质</span>
+                  <input type="text" placeholder="ABS + Silicone" />
+                </label>
+                <label class="field">
+                  <span>认证</span>
+                  <select>
+                    <option>CE / RoHS</option>
+                    <option>FCC</option>
+                    <option>ISO9001</option>
+                    <option>无认证</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>产地</span>
+                  <input type="text" value="Guangdong, China" />
+                </label>
+                <label class="field">
+                  <span>支持定制</span>
+                  <select id="customSupport">
+                    <option>Logo / Package / Color</option>
+                    <option>Logo Only</option>
+                    <option>Not Support</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>包装尺寸</span>
+                  <input type="text" placeholder="12 x 8 x 4 cm" />
+                </label>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="section-head">
+                <h3>产品详情</h3>
+                <span>卖点越清晰越好</span>
+              </div>
+              <label class="field full">
+                <textarea id="descriptionInput" rows="6" placeholder="填写核心卖点、材质、适用场景、认证信息、售后服务等"></textarea>
+              </label>
+              <div class="selling-points">
+                <span>建议卖点</span>
+                <button type="button" data-point="24-hour heart rate monitoring">24-hour heart rate monitoring</button>
+                <button type="button" data-point="IP68 waterproof design">IP68 waterproof design</button>
+                <button type="button" data-point="OEM logo and packaging available">OEM logo and packaging available</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="step-panel" data-panel="2">
+            <div class="panel-title">
+              <h2>上传产品图片</h2>
+              <p>模拟主图、细节图、场景图和视频素材管理。</p>
+            </div>
+
+            <div class="media-layout">
+              <div>
+                <label class="upload-zone">
+                  <input id="imageInput" type="file" accept="image/*" multiple />
+                  <span class="upload-icon">+</span>
+                  <strong>选择图片</strong>
+                  <small>建议上传 6 张以上，选择后会显示文件名。</small>
+                </label>
+                <div id="imageList" class="image-list"></div>
+              </div>
+
+              <aside class="assist-panel">
+                <h3>图片规范</h3>
+                <ul class="check-list">
+                  <li>首图建议白底、产品居中、无水印。</li>
+                  <li>补充细节图、包装图、应用场景图。</li>
+                  <li>图片比例建议 1:1，边长不低于 800px。</li>
+                </ul>
+              </aside>
+            </div>
+
+            <div class="detail-section">
+              <div class="section-head">
+                <h3>图片位置</h3>
+                <span id="imageSlotCount">0/6 已上传</span>
+              </div>
+              <div class="media-slots">
+                <div class="media-slot main">主图</div>
+                <div class="media-slot">细节图</div>
+                <div class="media-slot">场景图</div>
+                <div class="media-slot">包装图</div>
+                <div class="media-slot">尺寸图</div>
+                <div class="media-slot">证书图</div>
+              </div>
+              <label class="field full video-field">
+                <span>产品视频链接</span>
+                <input type="url" placeholder="https://example.com/product-video.mp4" />
+              </label>
+            </div>
+          </section>
+
+          <section class="step-panel" data-panel="3">
+            <div class="panel-title">
+              <h2>设置价格与交易条款</h2>
+              <p>设置起订量、阶梯价格、样品单、物流和付款方式。</p>
+            </div>
+
+            <div class="price-config">
+              <div class="detail-section">
+                <div class="section-head">
+                  <h3>交易设置</h3>
+                  <span>MOQ / 单位 / 样品</span>
+                </div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>最小起订量</span>
+                    <input id="moqInput" type="number" min="1" value="50" />
+                  </label>
+                  <label class="field">
+                    <span>计量单位</span>
+                    <select id="unitInput">
+                      <option>pieces</option>
+                      <option>sets</option>
+                      <option>boxes</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>样品价格 USD</span>
+                    <input type="number" min="0" step="0.01" value="12.00" />
+                  </label>
+                  <label class="field">
+                    <span>生产周期</span>
+                    <select>
+                      <option>7-15 天</option>
+                      <option>15-30 天</option>
+                      <option>30-45 天</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="switch-line">
+                  <input type="checkbox" checked />
+                  <span>支持样品单</span>
+                </label>
+              </div>
+
+              <div class="detail-section">
+                <div class="section-head">
+                  <h3>阶梯价格</h3>
+                  <span>数量越大价格越低</span>
+                </div>
+                <div class="price-table">
+                  <div class="price-row header">
+                    <span>采购数量</span>
+                    <span>单价 USD</span>
+                    <span>交期</span>
+                    <span>备注</span>
+                  </div>
+                  <div class="price-row">
+                    <input type="number" min="1" value="50" aria-label="采购数量 1" />
+                    <input id="basePriceInput" type="number" min="0" step="0.01" value="8.50" aria-label="单价 1" />
+                    <select aria-label="交期 1">
+                      <option>7 天</option>
+                      <option>15 天</option>
+                      <option>30 天</option>
+                    </select>
+                    <input type="text" value="Trial order" aria-label="备注 1" />
+                  </div>
+                  <div class="price-row">
+                    <input type="number" min="1" value="500" aria-label="采购数量 2" />
+                    <input type="number" min="0" step="0.01" value="7.20" aria-label="单价 2" />
+                    <select aria-label="交期 2">
+                      <option>15 天</option>
+                      <option>30 天</option>
+                      <option>45 天</option>
+                    </select>
+                    <input type="text" value="Bulk order" aria-label="备注 2" />
+                  </div>
+                  <div class="price-row">
+                    <input type="number" min="1" value="1000" aria-label="采购数量 3" />
+                    <input type="number" min="0" step="0.01" value="6.80" aria-label="单价 3" />
+                    <select aria-label="交期 3">
+                      <option>30 天</option>
+                      <option>45 天</option>
+                      <option>60 天</option>
+                    </select>
+                    <input type="text" value="Factory price" aria-label="备注 3" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-section">
+                <div class="section-head">
+                  <h3>物流与付款</h3>
+                  <span>买家下单参考</span>
+                </div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>发货港口</span>
+                    <input id="portInput" type="text" value="Shenzhen" />
+                  </label>
+                  <label class="field">
+                    <span>付款方式</span>
+                    <select id="paymentInput">
+                      <option>T/T, Trade Assurance</option>
+                      <option>PayPal, T/T</option>
+                      <option>L/C, T/T</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="step-panel" data-panel="4">
+            <div class="panel-title">
+              <h2>提交发布</h2>
+              <p>发布前请确认类目、标题、图片、价格和交易条款。</p>
+            </div>
+
+            <div class="publish-layout">
+              <div>
+                <div class="summary">
+                  <div>
+                    <span>类目</span>
+                    <strong id="summaryCategory">消费电子 > 智能穿戴 > Smart Watches</strong>
+                  </div>
+                  <div>
+                    <span>标题</span>
+                    <strong id="summaryTitle">未填写</strong>
+                  </div>
+                  <div>
+                    <span>关键词</span>
+                    <strong id="summaryKeywords">未填写</strong>
+                  </div>
+                  <div>
+                    <span>图片</span>
+                    <strong id="summaryImages">0 张</strong>
+                  </div>
+                  <div>
+                    <span>价格</span>
+                    <strong id="summaryPrice">MOQ 50 pieces / USD 8.50 起</strong>
+                  </div>
+                  <div>
+                    <span>交易</span>
+                    <strong id="summaryTrade">Shenzhen / T/T, Trade Assurance</strong>
+                  </div>
+                </div>
+                <label class="switch-line publish-confirm">
+                  <input id="publishAgree" type="checkbox" />
+                  <span>我已确认产品信息真实、图片和价格可用于模拟发布</span>
+                </label>
+                <div id="publishMessage" class="publish-message" hidden></div>
+              </div>
+
+              <aside class="assist-panel">
+                <h3>发布检查</h3>
+                <ul class="quality-check">
+                  <li id="checkTitle">标题已填写</li>
+                  <li id="checkKeywords">关键词格式正确</li>
+                  <li id="checkImages">已上传产品图片</li>
+                  <li id="checkPrice">已设置 MOQ 和价格</li>
+                </ul>
+              </aside>
+            </div>
+          </section>
+
+          <footer class="actionbar">
+            <button type="button" class="btn ghost" id="prevBtn">上一步</button>
+            <button type="button" class="btn primary" id="nextBtn">下一步</button>
+            <button type="submit" class="btn publish" id="publishBtn" hidden>提交发布</button>
+          </footer>
+        </form>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
